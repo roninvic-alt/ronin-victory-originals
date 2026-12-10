@@ -6,6 +6,19 @@
     "author": "Edward B. Konrady Jr.",
     "file": "books/the-forgettable-twelve.epub",
     "cover": "https://cdn.theroknutacademy.com/theforg.jpeg",
-    "description": "Twelve students no one is supposed to remember. One school built to teach them how to disappear."
+    "genre": "Spy Thriller · Boarding School",
+    "description": "Twelve students no one is supposed to remember. One school built to teach them how to disappear.",
+    "status": "available"
+  },
+  {
+    "slug": "the-thirteenth-rule",
+    "title": "The Thirteenth Rule",
+    "series": "LOWLIGHT, Book Two",
+    "author": "Edward B. Konrady Jr.",
+    "file": "",
+    "cover": "",
+    "genre": "Spy Thriller · Boarding School",
+    "description": "The new twelve arrive. The rules are about to change.",
+    "status": "soon"
   }
 ]

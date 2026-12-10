@@ -2,136 +2,314 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ronin Victory Originals: Free EPUB Library</title>
-<meta name="description" content="Read and download EPUB books online.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ronin Victory Originals | Free EPUB Library</title>
+<meta name="description" content="Original fiction by Ronin Victory Originals. Read free in your browser or download the EPUB.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14161a;--card:#1d2026;--ink:#eceae4;--mute:#a9adb5;--acc:#e0b050;--line:#2e333b}
-@media(prefers-color-scheme:light){:root{--bg:#f6f4ee;--card:#fff;--ink:#1b1c1f;--mute:#555a63;--acc:#8a5a00;--line:#d9d5ca}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Georgia,serif}
+:root{
+  --bg:#0b0c0f;--bg2:#12141a;--card:#161922;--card2:#1c202b;--line:rgba(255,255,255,.09);
+  --ink:#f1ede4;--mute:#a4a8b3;--acc:#f0b54a;--acc2:#ff7a45;--ok:#7be0a5;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:18px;--pad:clamp(16px,4vw,40px);
+}
+@media(prefers-color-scheme:light){
+  :root{--bg:#f6f2e9;--bg2:#efe9db;--card:#fffdf8;--card2:#f7f1e3;--line:rgba(30,25,15,.12);--ink:#1c1a16;--mute:#5d5a52;--acc:#a8620a;--acc2:#c2410c}
+  .hero::before{opacity:.5}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);min-height:100dvh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 60%),
+ radial-gradient(700px 500px at -10% 30%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent 60%),var(--bg)}
 a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}
-header,main{max-width:1000px;margin:0 auto;padding:1.2rem}
-h1{font-size:2rem;margin:.2rem 0}
-.lead{color:var(--mute);margin:0}
-input,select,button,.btn{font:inherit;padding:.55rem .9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.primary,button.primary{background:var(--acc);color:#111;border-color:var(--acc);font-weight:bold}
-#q{width:100%;max-width:420px;cursor:text;margin:1rem 0}
-ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
-.book{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;height:100%}
-.cover{aspect-ratio:2/3;border-radius:8px;background:linear-gradient(160deg,#2b2f38,#0d0e11);display:flex;align-items:flex-end;padding:.8rem;color:#eee;font-weight:bold;background-size:cover}
-.book h2{margin:.3rem 0 0;font-size:1.2rem}
-.meta{color:var(--mute);font-size:.9rem;margin:0}
-.actions{margin-top:auto;display:flex;gap:.5rem;flex-wrap:wrap}
-#reader{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;z-index:5}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#111;padding:.6rem 1rem;border-radius:8px;z-index:99;font-weight:600}
+.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 1.05rem/1 var(--serif);letter-spacing:.01em}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#111;font:800 .95rem var(--serif);box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}
+.brand small{display:block;font:500 .66rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.nav{display:flex;gap:6px}
+.nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:.92rem;padding:.5rem .8rem;border-radius:999px}
+.nav a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:560px){.nav a.hide-s{display:none}.brand small{display:none}}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,7vw,84px) 0 clamp(36px,6vw,70px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,6vw,80px);align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc);border-radius:2px}
+h1.title{font:800 clamp(2.4rem,7.2vw,5.2rem)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+h1.title span{background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font:500 1.05rem var(--sans);color:var(--mute);margin:14px 0 6px}
+.blurb{font-size:clamp(1.02rem,2.2vw,1.2rem);max-width:52ch;margin:10px 0 24px;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .98rem var(--sans);padding:.85rem 1.3rem;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);background:var(--card2)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#17120a;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn.primary:hover{box-shadow:0 14px 38px color-mix(in srgb,var(--acc) 42%,transparent)}
+.btn.sm{padding:.55rem 1rem;min-height:40px;font-size:.88rem}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{font:500 .8rem var(--sans);color:var(--mute);border:1px solid var(--line);padding:.3rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.stage{display:grid;place-items:center;perspective:1200px}
+.stage .cv{width:min(100%,340px);transform:rotateY(-12deg) rotateX(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))}
+.stage:hover .cv{transform:rotateY(-3deg) rotateX(0) translateY(-6px)}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{order:-1}
+  .stage .cv{width:min(62%,260px);transform:none}
+  .hero{text-align:left}
+}
+
+/* covers */
+.cv{position:relative;aspect-ratio:2/3;border-radius:6px 12px 12px 6px;overflow:hidden;background:#15171d;box-shadow:inset 6px 0 10px -6px rgba(255,255,255,.25),0 1px 0 rgba(255,255,255,.08)}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(255,255,255,.1) 2.5%,transparent 5%),linear-gradient(160deg,rgba(255,255,255,.12),transparent 40%);pointer-events:none}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:14% 10%;background:radial-gradient(120% 80% at 80% 0,color-mix(in srgb,var(--acc) 30%,#14151a),#0a0b0e 70%);color:#f1ede4}
+.cv .fb b{font:800 clamp(1.1rem,3.4vw,1.8rem)/1.05 var(--serif)}
+.cv .fb i{font:600 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-style:normal}
+.cv .fb u{font:500 .72rem var(--sans);text-decoration:none;color:#b9bcc6}
+
+/* shelf */
+section.shelf{padding:clamp(24px,5vw,60px) 0}
+.sh-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h2.sec{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--serif);letter-spacing:-.01em}
+.search{position:relative;flex:1;max-width:360px;min-width:220px}
+.search input{width:100%;font:500 1rem var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.8rem 1.1rem .8rem 2.7rem;min-height:48px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(14px,2.4vw,26px)}
+.card{height:100%;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 80%,var(--bg)));border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:96px 1fr;gap:16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.card .cv{width:96px;border-radius:4px 8px 8px 4px}
+.card h3{font:800 1.2rem/1.15 var(--serif);margin-bottom:4px}
+.card .meta{font-size:.82rem;color:var(--mute)}
+.card p.d{font-size:.92rem;color:color-mix(in srgb,var(--ink) 80%,transparent);margin:8px 0 12px}
+.card .act{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font:600 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.badge.soon{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
+.empty{color:var(--mute);padding:30px 0}
+@media(max-width:380px){.card{grid-template-columns:76px 1fr}.card .cv{width:76px}}
+
+.card .fb{padding:10% 8%;gap:4px}.card .fb b{font-size:.92rem;overflow-wrap:anywhere;hyphens:auto}.card .fb i,.card .fb u{display:none}
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:10px 0 60px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.tile h3{font:800 1.1rem var(--serif);margin:10px 0 6px}
+.tile p{color:var(--mute);font-size:.94rem}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.ic svg{width:22px;height:22px}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--mute);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* reader */
+#reader{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:var(--rbg,#fff);color:var(--rfg,#111);height:100dvh}
 #reader.on{display:flex}
-.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.6rem;border-bottom:1px solid var(--line)}
-.bar .t{flex:1;min-width:120px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#view{flex:1;min-height:0;background:#fff}
-#status{padding:.4rem .8rem;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
-footer{max-width:1000px;margin:2rem auto;padding:1rem;color:var(--mute);font-size:.9rem}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rbar{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid color-mix(in srgb,var(--rfg,#111) 14%,transparent);background:color-mix(in srgb,var(--rbg,#fff) 92%,transparent)}
+.rbar .rt{flex:1;min-width:0;text-align:center;font:700 .95rem var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{appearance:none;border:0;background:transparent;color:inherit;min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font:600 .95rem var(--sans)}
+.ib:hover{background:color-mix(in srgb,var(--rfg,#111) 10%,transparent)}
+.ib svg{width:22px;height:22px}
+.rwrap{position:relative;flex:1;min-height:0;display:flex;justify-content:center}
+#view{width:100%;max-width:780px;height:100%;padding:0 clamp(0px,2vw,12px)}
+.edge{position:absolute;top:0;bottom:0;width:clamp(44px,12vw,120px);border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;opacity:.35}
+.edge:hover{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--rfg,#111) 7%,transparent),transparent)}
+.edge.r:hover{background:linear-gradient(270deg,color-mix(in srgb,var(--rfg,#111) 7%,transparent),transparent)}
+.edge.l{left:0}.edge.r{right:0}
+.edge svg{width:30px;height:30px}
+@media(max-width:700px){.edge{opacity:0;width:22vw}.edge svg{display:none}}
+.rfoot{padding:8px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--rfg,#111) 14%,transparent);font-size:.82rem;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;border-radius:6px;background:color-mix(in srgb,var(--rfg,#111) 15%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+#rstat{min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums}
+.panel{position:absolute;z-index:5;top:calc(62px + env(safe-area-inset-top));right:10px;width:min(92vw,330px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:none}
+.panel.on{display:block}
+.panel h4{font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:4px 0 8px}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 .9rem var(--sans);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.drawer{left:10px;right:auto;max-height:70dvh;overflow:auto;padding:8px}
+.drawer button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:.7rem .8rem;border-radius:10px;font:500 .95rem var(--sans);cursor:pointer;min-height:44px}
+.drawer button:hover{background:var(--card2)}
+.drawer h4{padding:6px 8px 0}
+#rmsg{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;font-size:1rem}
+#rmsg.on{display:grid}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to books</a>
-<header>
-  <h1>Ronin Victory Originals</h1>
-  <p class="lead">Original books by Ronin Victory Originals. Read in your browser or download the EPUB.</p>
-</header>
-<main id="main" tabindex="-1">
-  <label for="q">Search books</label><br>
-  <input id="q" type="search" placeholder="Title, author, or series">
-  <p id="count" role="status" class="meta"></p>
-  <ul class="grid" id="grid"></ul>
-</main>
-<footer>© 2026 Ronin Victory Originals. All books are accessible EPUB 3 files. Reading progress is saved only in your own browser.</footer>
+<a class="skip" href="#library">Skip to the library</a>
 
-<section id="reader" role="dialog" aria-modal="true" aria-label="Reader">
-  <div class="bar">
-    <button id="close">Close</button>
-    <span class="t" id="rtitle"></span>
-    <label for="toc" class="meta">Contents</label><select id="toc"></select>
-    <button id="smaller" aria-label="Smaller text">A-</button>
-    <button id="bigger" aria-label="Larger text">A+</button>
-    <button id="theme">Theme</button>
-    <button id="prev">Prev</button>
-    <button id="next" class="primary">Next</button>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ronin Victory Originals home"><span class="logo" aria-hidden="true">R</span><span>Ronin Victory Originals<small>Free EPUB library</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="#library">Library</a><a class="hide-s" href="#about">About</a><a class="hide-s" href="#license">License</a></nav>
   </div>
-  <div id="view"></div>
-  <div id="status" role="status"></div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-labelledby="hero-title"></section>
+
+  <section class="shelf" id="library" aria-labelledby="lib-h">
+    <div class="wrap">
+      <div class="sh-head">
+        <h2 class="sec" id="lib-h">The Library</h2>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label for="q" class="sr" style="position:absolute;left:-999px">Search books</label>
+          <input id="q" type="search" placeholder="Search title, series, author" autocomplete="off">
+        </div>
+      </div>
+      <p id="count" role="status" class="empty" style="padding:0 0 14px"></p>
+      <ul class="grid" id="grid"></ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="about" aria-label="About">
+    <div class="about">
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6a4 4 0 0 1 2 .5A4 4 0 0 1 14 3h6a2 2 0 0 1 2 2v14H14a2 2 0 0 0-2 2 2 2 0 0 0-2-2H2z"/></svg></span><h3>Read anywhere</h3><p>Open a book right here in your browser on your phone, tablet, or computer. Your place is saved on your own device.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span><h3>Take it with you</h3><p>Download the EPUB and read it in Kobo, Apple Books, Google Play Books, or any reader app.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Built to be accessible</h3><p>Books are EPUB 3 with headings, navigation, and resizable text. Change size, theme, and font in the reader.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="license">
+  <div class="wrap">
+    <span>© 2026 Ronin Victory Originals. Free for personal reading.</span>
+    <span>Hosting, selling or other use needs a written license. <a href="LICENSE.txt">Read the license</a></span>
+  </div>
+</footer>
+
+<section id="reader" role="dialog" aria-modal="true" aria-label="Book reader">
+  <div class="rbar">
+    <button class="ib" id="rclose" aria-label="Close reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="ib" id="rtoc" aria-label="Table of contents" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <div class="rt" id="rtitle"></div>
+    <button class="ib" id="rset" aria-label="Reading settings" aria-expanded="false">Aa</button>
+  </div>
+  <div class="panel drawer" id="tocp" role="menu" aria-label="Contents"><h4>Contents</h4><div id="toclist"></div></div>
+  <div class="panel" id="setp" aria-label="Reading settings">
+    <h4>Text size</h4>
+    <div class="seg"><button id="fs-" aria-label="Smaller text">A−</button><button id="fs+" aria-label="Larger text">A+</button></div>
+    <h4>Theme</h4>
+    <div class="seg" id="themes"><button data-t="0">Paper</button><button data-t="1">Sepia</button><button data-t="2">Night</button></div>
+    <h4>Font</h4>
+    <div class="seg" id="fonts"><button data-f="0">Serif</button><button data-f="1">Sans</button></div>
+  </div>
+  <div class="rwrap">
+    <button class="edge l" id="rprev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div id="view"></div>
+    <button class="edge r" id="rnext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div id="rmsg" role="alert"></div>
+  </div>
+  <div class="rfoot"><div class="bar" aria-hidden="true"><i id="rbar"></i></div><span id="rstat" role="status">Loading…</span></div>
 </section>
 
 <script src="jszip.min.js"></script>
 <script src="epub.min.js"></script>
 <script>
-let books=[],book=null,rend=null,size=110,theme=0,cur=null;
-const themes=[{bg:"#ffffff",fg:"#1b1c1f"},{bg:"#f3e9d2",fg:"#3a2f1b"},{bg:"#14161a",fg:"#eceae4"}];
+let books=[],book=null,rend=null,cur=null,size=Number(ls("rv:size"))||110,theme=Number(ls("rv:theme"))||0,font=Number(ls("rv:font"))||0;
 const $=id=>document.getElementById(id);
-const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function render(){
-  const q=$("q").value.toLowerCase();
-  const list=books.filter(b=>(b.title+b.author+b.series).toLowerCase().includes(q));
-  $("count").textContent=list.length+" book"+(list.length==1?"":"s");
-  $("grid").innerHTML=list.map(b=>`<li><article class="book">
-    <div class="cover" role="img" aria-label="Cover of ${esc(b.title)}" ${b.cover?`style="background-image:url('${esc(b.cover)}')"`:""}>${b.cover?"":esc(b.title)}</div>
-    <h2>${esc(b.title)}</h2>
-    <p class="meta">${esc(b.author)}${b.series?" · "+esc(b.series):""}</p>
-    <p>${esc(b.description)}</p>
-    <div class="actions"><button class="primary" data-read="${esc(b.slug)}">Read online</button>
-    <a class="btn" href="${esc(b.file)}" download>Download EPUB</a></div></article></li>`).join("");
+const THEMES=[{bg:"#ffffff",fg:"#1b1c1f"},{bg:"#f3e9d2",fg:"#3b2f1b"},{bg:"#101217",fg:"#e8e4da"}];
+const FONTS=['"Fraunces",Georgia,serif','system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function cover(b){
+  const fb=`<div class="fb"><i>${esc(b.series)}</i><b>${esc(b.title)}</b><u>${esc(b.author)}</u></div>`;
+  if(!b.cover)return `<div class="cv" role="img" aria-label="Cover of ${esc(b.title)}">${fb}</div>`;
+  return `<div class="cv" data-fb="${esc(fb)}"><img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}, ${esc(b.series)}, by ${esc(b.author)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="coverFail(this)"></div>`;
 }
-async function open(slug){
-  cur=books.find(b=>b.slug===slug);if(!cur)return;
-  if(rend){try{rend.destroy()}catch(e){}rend=null}
-  $("reader").classList.add("on");$("rtitle").textContent=cur.title;$("status").textContent="Loading...";
-  $("view").innerHTML="";$("toc").innerHTML="";
-  const fail=m=>{$("status").innerHTML=esc(m)+' <a href="'+esc(cur.file)+'" download>Download the EPUB instead</a>'};
-  try{
-    if(typeof ePub==="undefined")throw new Error("Reader library did not load.");
-    const res=await fetch(cur.file);
-    if(!res.ok)throw new Error("Book file not found ("+res.status+").");
-    const buf=await res.arrayBuffer();
-    book=ePub(buf);
-    rend=book.renderTo("view",{width:"100%",height:"100%",flow:"paginated",spread:"auto"});
-    applyStyle();
-    book.loaded.navigation.then(n=>{$("toc").innerHTML=n.toc.map(t=>`<option value="${esc(t.href)}">${esc(t.label.trim())}</option>`).join("")}).catch(()=>{});
-    rend.on("relocated",l=>{store.set("pos:"+slug,l.start.cfi);const p=book.locations&&book.locations.length()?Math.round(book.locations.percentageFromCfi(l.start.cfi)*100)+"%":"";$("status").textContent=p?"Progress "+p:""});
-    const saved=store.get("pos:"+slug);
-    try{await rend.display(saved||undefined)}catch(e){await rend.display()}
-    $("status").textContent="";$("next").focus();
-    book.ready.then(()=>book.locations.generate(1500)).catch(()=>{});
-    location.hash="read-"+slug;
-  }catch(e){fail("Could not open this book: "+(e&&e.message||e))}
+window.coverFail=img=>{const c=img.parentElement;const t=document.createElement("template");t.innerHTML=c.dataset.fb;img.replaceWith(t.content.firstChild);c.setAttribute("role","img");c.setAttribute("aria-label","Cover of book")};
+
+function hero(){
+  const b=books.find(x=>x.status!=="soon")||books[0];if(!b){$("hero").innerHTML="";return}
+  $("hero").innerHTML=`<div class="wrap">
+   <div><div class="eyebrow">Featured · ${esc(b.series)}</div>
+   <h1 class="title" id="hero-title">${esc(b.title).replace(/^(The\s)(.*)$/,'$1<span>$2</span>')}</h1>
+   <p class="sub">by ${esc(b.author)}</p>
+   <p class="blurb">${esc(b.description)}</p>
+   <div class="cta"><button class="btn primary" data-read="${esc(b.slug)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6a4 4 0 0 1 2 .5A4 4 0 0 1 14 3h6a2 2 0 0 1 2 2v14H14a2 2 0 0 0-2 2 2 2 0 0 0-2-2H2z"/></svg>Read free online</button>
+   <a class="btn" href="${esc(b.file)}" download>Download EPUB</a></div>
+   <div class="facts"><span class="chip">${esc(b.genre||"Fiction")}</span><span class="chip">Free to read</span><span class="chip">Accessible EPUB 3</span></div></div>
+   <div class="stage">${cover(b)}</div></div>`;
 }
-function applyStyle(){
-  if(!rend)return;const t=themes[theme];
-  rend.themes.default({"body":{"background":t.bg+" !important","color":t.fg+" !important"},"a":{"color":"inherit"}});
+function shelf(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=books.filter(b=>[b.title,b.author,b.series,b.genre,b.description].join(" ").toLowerCase().includes(q));
+  $("count").textContent=list.length?(list.length+(list.length===1?" book":" books")):"No books match your search.";
+  $("grid").innerHTML=list.map(b=>{
+    const soon=b.status==="soon";
+    return `<li><article class="card">${cover(b)}<div><h3>${esc(b.title)}</h3><p class="meta">${esc(b.series)}</p><p class="d">${esc(b.description)}</p>
+    <div class="act">${soon?'<span class="badge soon">Coming soon</span>':`<button class="btn primary sm" data-read="${esc(b.slug)}">Read</button><a class="btn sm" href="${esc(b.file)}" download aria-label="Download ${esc(b.title)} EPUB">Download</a>`}</div></div></article></li>`}).join("");
+}
+
+/* reader */
+function setMsg(t){const m=$("rmsg");m.textContent=t||"";m.classList.toggle("on",!!t)}
+function style(){
+  const t=THEMES[theme];
+  $("reader").style.setProperty("--rbg",t.bg);$("reader").style.setProperty("--rfg",t.fg);
+  document.querySelector('meta[name=theme-color]').content=$("reader").classList.contains("on")?t.bg:"#0b0c0f";
+  document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===theme)));
+  document.querySelectorAll("#fonts button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.f===font)));
+  if(!rend)return;
+  rend.themes.default({"html":{"background":t.bg+" !important"},"body":{"background":t.bg+" !important","color":t.fg+" !important","font-family":FONTS[font]+" !important","line-height":"1.7 !important"},"a":{"color":t.fg+" !important"},"p":{"orphans":"2","widows":"2"}});
   rend.themes.fontSize(size+"%");
-  $("view").style.background=t.bg;
 }
-function closeReader(){$("reader").classList.remove("on");if(rend){rend.destroy();rend=null}history.replaceState(null,"","#")}
-document.addEventListener("click",e=>{const r=e.target.closest("[data-read]");if(r)open(r.dataset.read)});
-$("close").onclick=closeReader;
-$("next").onclick=()=>rend&&rend.next();$("prev").onclick=()=>rend&&rend.prev();
-$("bigger").onclick=()=>{size=Math.min(200,size+10);applyStyle()};
-$("smaller").onclick=()=>{size=Math.max(70,size-10);applyStyle()};
-$("theme").onclick=()=>{theme=(theme+1)%themes.length;applyStyle()};
-$("toc").onchange=e=>rend&&rend.display(e.target.value);
-$("q").oninput=render;
-document.addEventListener("keydown",e=>{
-  if(!$("reader").classList.contains("on"))return;
-  if(e.key==="Escape")closeReader();
-  if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
-  if(e.key==="ArrowRight")rend&&rend.next();
-  if(e.key==="ArrowLeft")rend&&rend.prev();
+function closePanels(){["tocp","setp"].forEach(i=>$(i).classList.remove("on"));$("rtoc").setAttribute("aria-expanded","false");$("rset").setAttribute("aria-expanded","false")}
+function toggle(id,btn){const on=!$(id).classList.contains("on");closePanels();$(id).classList.toggle("on",on);$(btn).setAttribute("aria-expanded",String(on))}
+async function openBook(slug){
+  cur=books.find(b=>b.slug===slug);if(!cur||!cur.file)return;
+  if(rend){try{rend.destroy()}catch(e){}rend=null}
+  $("reader").classList.add("on");document.body.style.overflow="hidden";
+  $("rtitle").textContent=cur.title;$("rstat").textContent="Loading…";$("rbar").style.width="0";$("view").innerHTML="";$("toclist").innerHTML="";closePanels();setMsg("");style();
+  try{
+    if(typeof ePub==="undefined")throw new Error("The reader library did not load.");
+    const res=await fetch(cur.file);if(!res.ok)throw new Error("Book file not found ("+res.status+").");
+    book=ePub(await res.arrayBuffer());
+    rend=book.renderTo("view",{width:"100%",height:"100%",flow:"paginated",spread:"none"});
+    style();
+    book.loaded.navigation.then(n=>{$("toclist").innerHTML=n.toc.map(t=>`<button role="menuitem" data-href="${esc(t.href)}">${esc(t.label.trim())}</button>`).join("")}).catch(()=>{});
+    rend.on("relocated",l=>{ls("rv:pos:"+slug,l.start.cfi);let p=null;if(book.locations&&book.locations.length())p=book.locations.percentageFromCfi(l.start.cfi);else if(l.start.percentage!=null)p=l.start.percentage;if(p!=null){const n=Math.round(p*100);$("rbar").style.width=n+"%";$("rstat").textContent=n+"%"}});
+    let tx=0,ty=0;
+    rend.on("touchstart",e=>{tx=e.changedTouches[0].screenX;ty=e.changedTouches[0].screenY});
+    rend.on("touchend",e=>{const dx=e.changedTouches[0].screenX-tx,dy=e.changedTouches[0].screenY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?rend.next():rend.prev()}});
+    rend.on("keyup",kb);
+    const saved=ls("rv:pos:"+slug);
+    try{await rend.display(saved||undefined)}catch(e){await rend.display()}
+    $("rnext").focus({preventScroll:true});
+    book.ready.then(()=>book.locations.generate(1600)).catch(()=>{});
+    history.replaceState(null,"","#read-"+slug);
+  }catch(e){setMsg("Could not open this book: "+(e&&e.message||e));$("rmsg").insertAdjacentHTML("beforeend",'<br><br><a class="btn primary" href="'+esc(cur.file)+'" download>Download the EPUB</a>')}
+}
+function closeReader(){$("reader").classList.remove("on");document.body.style.overflow="";if(rend){try{rend.destroy()}catch(e){}rend=null}closePanels();style();history.replaceState(null,"","#library")}
+function kb(e){if(!$("reader").classList.contains("on")||!rend)return;if(e.key==="ArrowRight"||e.key==="PageDown")rend.next();else if(e.key==="ArrowLeft"||e.key==="PageUp")rend.prev();else if(e.key==="Escape")closeReader()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;kb(e)});
+document.addEventListener("click",e=>{
+  const r=e.target.closest("[data-read]");if(r)openBook(r.dataset.read);
+  const h=e.target.closest("[data-href]");if(h&&rend){rend.display(h.dataset.href);closePanels()}
+  if(!e.target.closest(".panel,#rtoc,#rset"))closePanels();
 });
-fetch("books.json").then(r=>r.json()).then(d=>{books=d;render();
-  const m=location.hash.match(/^#read-(.+)$/);if(m)open(m[1]);
-}).catch(()=>{$("count").textContent="Could not load the book list."});
+$("rclose").onclick=closeReader;$("rnext").onclick=()=>rend&&rend.next();$("rprev").onclick=()=>rend&&rend.prev();
+$("rtoc").onclick=e=>{e.stopPropagation();toggle("tocp","rtoc")};$("rset").onclick=e=>{e.stopPropagation();toggle("setp","rset")};
+$("fs+").onclick=()=>{size=Math.min(220,size+10);ls("rv:size",size);style()};
+$("fs-").onclick=()=>{size=Math.max(70,size-10);ls("rv:size",size);style()};
+$("themes").onclick=e=>{const b=e.target.closest("button");if(b){theme=+b.dataset.t;ls("rv:theme",theme);style()}};
+$("fonts").onclick=e=>{const b=e.target.closest("button");if(b){font=+b.dataset.f;ls("rv:font",font);style()}};
+$("q").addEventListener("input",shelf);
+
+fetch("books.json").then(r=>r.json()).then(d=>{books=d;hero();shelf();style();const m=location.hash.match(/^#read-(.+)$/);if(m)openBook(m[1])})
+ .catch(()=>{$("count").textContent="Could not load the book list."});
 </script>
 </body>
 </html>

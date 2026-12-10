@@ -29,10 +29,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 a{color:var(--acc)}
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#111;padding:.6rem 1rem;border-radius:8px;z-index:99;font-weight:600}
-.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--acc);color:#111;padding:.6rem 1rem;border-radius:8px;z-index:99;font-weight:600}
+.skip:focus{top:8px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* header */
 .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
@@ -192,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h2 class="sec" id="lib-h">The Library</h2>
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label for="q" class="sr" style="position:absolute;left:-999px">Search books</label>
+          <label for="q" class="sr">Search books</label>
           <input id="q" type="search" placeholder="Search title, series, author" autocomplete="off">
         </div>
       </div>

@@ -64,8 +64,8 @@ footer{max-width:1000px;margin:2rem auto;padding:1rem;color:var(--mute);font-siz
   <div id="status" role="status"></div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js"></script>
+<script src="jszip.min.js"></script>
+<script src="epub.min.js"></script>
 <script>
 let books=[],book=null,rend=null,size=110,theme=0,cur=null;
 const themes=[{bg:"#ffffff",fg:"#1b1c1f"},{bg:"#f3e9d2",fg:"#3a2f1b"},{bg:"#14161a",fg:"#eceae4"}];
@@ -84,19 +84,28 @@ function render(){
     <div class="actions"><button class="primary" data-read="${esc(b.slug)}">Read online</button>
     <a class="btn" href="${esc(b.file)}" download>Download EPUB</a></div></article></li>`).join("");
 }
-function open(slug){
+async function open(slug){
   cur=books.find(b=>b.slug===slug);if(!cur)return;
+  if(rend){try{rend.destroy()}catch(e){}rend=null}
   $("reader").classList.add("on");$("rtitle").textContent=cur.title;$("status").textContent="Loading...";
-  $("view").innerHTML="";
-  book=ePub(cur.file);
-  rend=book.renderTo("view",{width:"100%",height:"100%",flow:"paginated",spread:"auto"});
-  applyStyle();
-  const saved=store.get("pos:"+slug);
-  rend.display(saved||undefined).then(()=>{$("status").textContent="";$("next").focus()}).catch(e=>$("status").textContent="Could not open this book: "+e.message);
-  book.loaded.navigation.then(n=>{$("toc").innerHTML=n.toc.map(t=>`<option value="${esc(t.href)}">${esc(t.label.trim())}</option>`).join("")});
-  rend.on("relocated",l=>{store.set("pos:"+slug,l.start.cfi);const p=book.locations&&book.locations.length()?Math.round(book.locations.percentageFromCfi(l.start.cfi)*100)+"%":"";$("status").textContent=p?"Progress "+p:""});
-  book.ready.then(()=>book.locations.generate(1500)).catch(()=>{});
-  location.hash="read-"+slug;
+  $("view").innerHTML="";$("toc").innerHTML="";
+  const fail=m=>{$("status").innerHTML=esc(m)+' <a href="'+esc(cur.file)+'" download>Download the EPUB instead</a>'};
+  try{
+    if(typeof ePub==="undefined")throw new Error("Reader library did not load.");
+    const res=await fetch(cur.file);
+    if(!res.ok)throw new Error("Book file not found ("+res.status+").");
+    const buf=await res.arrayBuffer();
+    book=ePub(buf);
+    rend=book.renderTo("view",{width:"100%",height:"100%",flow:"paginated",spread:"auto"});
+    applyStyle();
+    book.loaded.navigation.then(n=>{$("toc").innerHTML=n.toc.map(t=>`<option value="${esc(t.href)}">${esc(t.label.trim())}</option>`).join("")}).catch(()=>{});
+    rend.on("relocated",l=>{store.set("pos:"+slug,l.start.cfi);const p=book.locations&&book.locations.length()?Math.round(book.locations.percentageFromCfi(l.start.cfi)*100)+"%":"";$("status").textContent=p?"Progress "+p:""});
+    const saved=store.get("pos:"+slug);
+    try{await rend.display(saved||undefined)}catch(e){await rend.display()}
+    $("status").textContent="";$("next").focus();
+    book.ready.then(()=>book.locations.generate(1500)).catch(()=>{});
+    location.hash="read-"+slug;
+  }catch(e){fail("Could not open this book: "+(e&&e.message||e))}
 }
 function applyStyle(){
   if(!rend)return;const t=themes[theme];

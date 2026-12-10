@@ -8,7 +8,26 @@
     "cover": "https://cdn.theroknutacademy.com/theforg.jpeg",
     "genre": "Spy Thriller · Boarding School",
     "description": "Twelve students no one is supposed to remember. One school built to teach them how to disappear.",
-    "status": "available"
+    "status": "available",
+    "about": [
+      "Oona Pell is thirteen, and nobody notices her. Not her family, not her teachers, not the school photographer who counted twenty-four children and wrote down twenty-three. She has kept the evidence in a spiral notebook for five years.",
+      "Then a letter arrives, and with it an invitation to a school that wants exactly the kind of girl everyone forgets. Twelve students. One school. A set of rules about how to go unseen, and a question no one will answer: why would anyone build a place to teach the forgotten how to disappear?",
+      "The Forgettable Twelve is the first book of LOWLIGHT, a spy-school series about attention, memory, and the people the world looks right past. It follows one school year across four parts: Autumn, Winter, Spring, and Summer."
+    ],
+    "parts": [
+      "Part One: Autumn",
+      "Part Two: Winter",
+      "Part Three: Spring",
+      "Part Four: Summer"
+    ],
+    "stats": {
+      "Chapters": "30",
+      "Length": "About 76,000 words",
+      "Format": "EPUB 3, accessible"
+    },
+    "sneak": "books/the-forgettable-twelve-sneak.txt",
+    "sneakTitle": "Chapter 1: The Letter",
+    "epigraph": "Rule One: Nobody remembers a thing they never noticed."
   },
   {
     "slug": "the-thirteenth-rule",

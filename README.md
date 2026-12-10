@@ -11,7 +11,7 @@ Free accessible EPUB library: read online or download. Original fiction by Edwar
 2. Add an entry to `books.json`
 
 ## License
-Books and creative content: **RVO Book License (RVO-BL 1.0)**, see [LICENSE.txt](LICENSE.txt). Free to read and download for personal use. Hosting, selling, or any commercial or outside use requires a written license from the Publisher and a **70% royalty** on the set price/revenue. No AI training.
+Books and creative content: **RVO Book License (RVO-BL 1.0)**, see [license.html](license.html) / [LICENSE.txt](LICENSE.txt). Contact: roninvictoryofficial@gmail.com. Governed by Tennessee law. Free to read and download for personal use. Hosting, selling, or any commercial or outside use requires a written license from the Publisher and a **70% royalty** on the set price/revenue. No AI training.
 Site code: MIT.
 
 (c) 2026 Edward B. Konrady Jr. / Ronin Victory Originals

@@ -1,0 +1,75 @@
+RONIN VICTORY ORIGINALS BOOK LICENSE (RVO-BL 1.0)
+
+Copyright (c) 2026 Edward B. Konrady Jr. / Ronin Victory Originals.
+All rights reserved except as granted below.
+
+This license covers the books, stories, characters, settings, titles, series
+names (including LOWLIGHT), cover art and other creative content in the
+"books/" and "covers/" folders and on this site ("the Works").
+
+1. WHAT YOU MAY DO (free, no sign-up)
+   a. Read the Works online or download them for your own personal,
+      non-commercial use, on any number of your own devices.
+   b. Quote short excerpts (up to 300 words per Work) for review, criticism,
+      commentary, teaching, or news, if you credit the author and title and
+      link to this site.
+   c. Lend a downloaded copy to one person at a time in your household or
+      circle of friends, for as long as you do not keep a copy yourself.
+
+2. HOSTING, DISTRIBUTION AND COMMERCIAL USE (ROYALTY REQUIRED)
+   Personal reading is free. Any other use requires a written license from
+   the Publisher (Ronin Victory Originals) BEFORE it begins, and is subject
+   to the royalty below. "Other use" means any of the following:
+   a. Hosting, mirroring, or making the Works available on any website,
+      store, app, platform, library, or file-sharing service.
+   b. Selling, renting, lending for a fee, bundling, subscribing, or
+      otherwise charging for the Works or for access to them.
+   c. Using the Works in any product or service that earns money directly
+      or indirectly (ads, sponsorships, memberships, donations tied to the
+      Works).
+   d. Translations, adaptations, audio, video, print, or other derivative
+      works.
+
+   ROYALTY. For any licensed use that involves a price or revenue, the
+   Publisher receives SEVENTY PERCENT (70%) of the set price of each sale
+   or access, and of all other revenue earned from the Works, calculated
+   before platform fees are taken out and paid to the Publisher no later
+   than 30 days after the end of each calendar month, with a written
+   sales report. The Publisher may audit the records on request. Free
+   distribution outside this site is still "other use" and needs written
+   permission.
+
+   Always forbidden, even with a license:
+   e. Removing or altering the title page, copyright page, author credit,
+      or this license.
+   f. Using the Works, in whole or in part, to train, fine-tune, or build
+      datasets for machine-learning or AI systems, or to scrape them in
+      bulk, unless the license says so in writing.
+   g. Claiming authorship of the Works or presenting them as your own.
+
+3. OWNERSHIP
+   The Works are licensed, not sold. The author keeps all rights, including
+   copyright. No right is granted except those written above.
+
+4. TERMINATION
+   Breaking these terms ends your license automatically. Remove all copies
+   you hold when that happens.
+
+5. NO WARRANTY; LIMIT OF LIABILITY
+   The Works are provided "as is," without warranty of any kind. To the
+   extent the law allows, the author is not liable for any damages arising
+   from their use.
+
+6. SITE CODE
+   The website code (index.html and related files, not the Works) is
+   released under the MIT License: you may use, copy, modify, and
+   distribute it, provided this notice is kept, and the code is provided
+   without warranty.
+
+7. PERMISSIONS
+   To request a license for any use in section 2, contact the Publisher first. Contact: [add your email or
+   GitHub profile link here].
+
+This is a custom, plain-language license written for this project. It is not
+legal advice. Have a lawyer review it if the books become a significant
+source of income.

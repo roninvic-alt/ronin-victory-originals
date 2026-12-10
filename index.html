@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ronin Victory Originals: Free EPUB Library</title>
+<meta name="description" content="Read and download EPUB books online.">
+<style>
+:root{--bg:#14161a;--card:#1d2026;--ink:#eceae4;--mute:#a9adb5;--acc:#e0b050;--line:#2e333b}
+@media(prefers-color-scheme:light){:root{--bg:#f6f4ee;--card:#fff;--ink:#1b1c1f;--mute:#555a63;--acc:#8a5a00;--line:#d9d5ca}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Georgia,serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}
+header,main{max-width:1000px;margin:0 auto;padding:1.2rem}
+h1{font-size:2rem;margin:.2rem 0}
+.lead{color:var(--mute);margin:0}
+input,select,button,.btn{font:inherit;padding:.55rem .9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary,button.primary{background:var(--acc);color:#111;border-color:var(--acc);font-weight:bold}
+#q{width:100%;max-width:420px;cursor:text;margin:1rem 0}
+ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.book{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;height:100%}
+.cover{aspect-ratio:2/3;border-radius:8px;background:linear-gradient(160deg,#2b2f38,#0d0e11);display:flex;align-items:flex-end;padding:.8rem;color:#eee;font-weight:bold;background-size:cover}
+.book h2{margin:.3rem 0 0;font-size:1.2rem}
+.meta{color:var(--mute);font-size:.9rem;margin:0}
+.actions{margin-top:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+#reader{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;z-index:5}
+#reader.on{display:flex}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.6rem;border-bottom:1px solid var(--line)}
+.bar .t{flex:1;min-width:120px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view{flex:1;min-height:0;background:#fff}
+#status{padding:.4rem .8rem;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+footer{max-width:1000px;margin:2rem auto;padding:1rem;color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to books</a>
+<header>
+  <h1>Ronin Victory Originals</h1>
+  <p class="lead">Original books by Ronin Victory Originals. Read in your browser or download the EPUB.</p>
+</header>
+<main id="main" tabindex="-1">
+  <label for="q">Search books</label><br>
+  <input id="q" type="search" placeholder="Title, author, or series">
+  <p id="count" role="status" class="meta"></p>
+  <ul class="grid" id="grid"></ul>
+</main>
+<footer>© 2026 Ronin Victory Originals. All books are accessible EPUB 3 files. Reading progress is saved only in your own browser.</footer>
+
+<section id="reader" role="dialog" aria-modal="true" aria-label="Reader">
+  <div class="bar">
+    <button id="close">Close</button>
+    <span class="t" id="rtitle"></span>
+    <label for="toc" class="meta">Contents</label><select id="toc"></select>
+    <button id="smaller" aria-label="Smaller text">A-</button>
+    <button id="bigger" aria-label="Larger text">A+</button>
+    <button id="theme">Theme</button>
+    <button id="prev">Prev</button>
+    <button id="next" class="primary">Next</button>
+  </div>
+  <div id="view"></div>
+  <div id="status" role="status"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js"></script>
+<script>
+let books=[],book=null,rend=null,size=110,theme=0,cur=null;
+const themes=[{bg:"#ffffff",fg:"#1b1c1f"},{bg:"#f3e9d2",fg:"#3a2f1b"},{bg:"#14161a",fg:"#eceae4"}];
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const q=$("q").value.toLowerCase();
+  const list=books.filter(b=>(b.title+b.author+b.series).toLowerCase().includes(q));
+  $("count").textContent=list.length+" book"+(list.length==1?"":"s");
+  $("grid").innerHTML=list.map(b=>`<li><article class="book">
+    <div class="cover" role="img" aria-label="Cover of ${esc(b.title)}" ${b.cover?`style="background-image:url('${esc(b.cover)}')"`:""}>${b.cover?"":esc(b.title)}</div>
+    <h2>${esc(b.title)}</h2>
+    <p class="meta">${esc(b.author)}${b.series?" · "+esc(b.series):""}</p>
+    <p>${esc(b.description)}</p>
+    <div class="actions"><button class="primary" data-read="${esc(b.slug)}">Read online</button>
+    <a class="btn" href="${esc(b.file)}" download>Download EPUB</a></div></article></li>`).join("");
+}
+function open(slug){
+  cur=books.find(b=>b.slug===slug);if(!cur)return;
+  $("reader").classList.add("on");$("rtitle").textContent=cur.title;$("status").textContent="Loading...";
+  $("view").innerHTML="";
+  book=ePub(cur.file);
+  rend=book.renderTo("view",{width:"100%",height:"100%",flow:"paginated",spread:"auto"});
+  applyStyle();
+  const saved=store.get("pos:"+slug);
+  rend.display(saved||undefined).then(()=>{$("status").textContent="";$("next").focus()}).catch(e=>$("status").textContent="Could not open this book: "+e.message);
+  book.loaded.navigation.then(n=>{$("toc").innerHTML=n.toc.map(t=>`<option value="${esc(t.href)}">${esc(t.label.trim())}</option>`).join("")});
+  rend.on("relocated",l=>{store.set("pos:"+slug,l.start.cfi);const p=book.locations&&book.locations.length()?Math.round(book.locations.percentageFromCfi(l.start.cfi)*100)+"%":"";$("status").textContent=p?"Progress "+p:""});
+  book.ready.then(()=>book.locations.generate(1500)).catch(()=>{});
+  location.hash="read-"+slug;
+}
+function applyStyle(){
+  if(!rend)return;const t=themes[theme];
+  rend.themes.default({"body":{"background":t.bg+" !important","color":t.fg+" !important"},"a":{"color":"inherit"}});
+  rend.themes.fontSize(size+"%");
+  $("view").style.background=t.bg;
+}
+function closeReader(){$("reader").classList.remove("on");if(rend){rend.destroy();rend=null}history.replaceState(null,"","#")}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-read]");if(r)open(r.dataset.read)});
+$("close").onclick=closeReader;
+$("next").onclick=()=>rend&&rend.next();$("prev").onclick=()=>rend&&rend.prev();
+$("bigger").onclick=()=>{size=Math.min(200,size+10);applyStyle()};
+$("smaller").onclick=()=>{size=Math.max(70,size-10);applyStyle()};
+$("theme").onclick=()=>{theme=(theme+1)%themes.length;applyStyle()};
+$("toc").onchange=e=>rend&&rend.display(e.target.value);
+$("q").oninput=render;
+document.addEventListener("keydown",e=>{
+  if(!$("reader").classList.contains("on"))return;
+  if(e.key==="Escape")closeReader();
+  if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight")rend&&rend.next();
+  if(e.key==="ArrowLeft")rend&&rend.prev();
+});
+fetch("books.json").then(r=>r.json()).then(d=>{books=d;render();
+  const m=location.hash.match(/^#read-(.+)$/);if(m)open(m[1]);
+}).catch(()=>{$("count").textContent="Could not load the book list."});
+</script>
+</body>
+</html>
